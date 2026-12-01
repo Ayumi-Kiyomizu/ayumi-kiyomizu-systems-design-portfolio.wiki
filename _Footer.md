@@ -1,3 +1,5 @@
+## Featured Systems & Research
+* **[Project Prometheus — Technical Portfolio Addendum](https://github.com)** — Algorithmic optimization for 2PB+ relational datasets combining Fuzzy Logic, Evolutionary Modeling, and Kubernetes orchestration.
 
 ✨ Thanks for Stopping By!
 
