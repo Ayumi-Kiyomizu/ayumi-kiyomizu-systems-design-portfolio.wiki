@@ -1,124 +1,61 @@
 "Weak signals should not automatically be treated as noise because adversaries begin as weak signals."
 
-Genesis is an adversarial evolutionary anticipation engine designed to identify potential threat behaviors before they appear in production environments.
+> *"Weak signals should not automatically be treated as noise because adversaries begin as weak signals."*
 
-Unlike traditional detection systems that classify observations as either signal or noise, Genesis treats weak anomalies as potentially valuable precursors. Low-confidence events may be retained, evolved, recombined, and re-evaluated to discover latent attack paths that would otherwise be discarded. This concept is described in your architecture as preserving low-impact "stepping-stone" precursors through a doubly linked watch queue governed by a fuzzified fitness model.
+**Project Genesis** is an adversarial evolutionary anticipation engine designed to identify and model latent threat behaviors before they appear in production environments. Rather than treating weak anomalies as noise to be discarded, Genesis retains, evolves, and re-evaluates low-confidence events within an index-backed doubly linked watch queue governed by a fuzzified fitness model.
 
-Design Philosophy
+---
 
-Traditional security systems operate under a simple assumption:
+## Design Philosophy
 
-Noise -> Discard
-Signal -> Retain
+Traditional security pipelines filter out low-confidence anomalies:
+`Noise ──► Discard` | `Signal ──► Retain`
 
+Genesis instead evolves weak anomalies through fuzzification, mutation, and recombination to construct threat hypotheses before live exposure.
 
-Genesis challenges this assumption.
+---
 
-Many sophisticated attacks begin as isolated, low-confidence anomalies that appear insignificant when viewed individually. Rather than immediately filtering those events, Genesis preserves and evaluates them for future relevance.
+## Core Problem
 
-Noise
-  ↓
-Fuzzification
-  ↓
-Evolution
-  ↓
-Recombination
-  ↓
-Threat Hypothesis
+* **Zero-Day Blind Spots:** Novel attack techniques rarely match existing static signatures.
+* **Premature Signal Loss:** Weak indicators are discarded by rigid thresholds before behavioral patterns emerge.
 
-Core Problem
+---
 
-Modern detection systems face two recurring challenges:
+## Evolutionary Engine & Fuzzified Fitness
 
-Novel attack techniques rarely match existing signatures.
-Weak indicators are often discarded before meaningful patterns emerge.
+Genesis applies constrained mutation and crossover operators to generate synthetic variants, evaluating candidates across overlapping fuzzy membership objectives:
+* **Structural Plausibility:** Adherence to valid protocol, syscall, or state-transition grammar.
+* **Evasion Potential:** Likelihood of bypassing current detection boundaries.
+* **Operational Impact:** Severity of the target state transition (e.g., privilege escalation).
 
-The result is a reactive security posture where systems respond only after sufficient evidence accumulates. Genesis attempts to move detection earlier in the lifecycle by generating and evaluating hypothetical attack variants before they appear in live telemetry.
+---
 
-Evolutionary Engine
+## Data Structures: Doubly Linked Watch Queue
 
-The evolutionary subsystem takes known threat structures and uses mutation and crossover operations to generate synthetic variants. These variants are evaluated using a fuzzified multi-objective fitness function focused on:
+* **Precursor Retention:** Holds low-confidence stepping-stone indicators without premature eviction.
+* **Bidirectional Traversal:** Supports forward kill-chain progression (`head -> tail`) and rapid backward pruning (`tail -> head`).
+* **O(1) Reordering & Eviction:** Promotes high-priority variants or unlinks decayed nodes in constant time.
 
-Structural plausibility
-Evasion potential
-Operational impact
+---
 
-These objectives are referenced directly in the Project Genesis architecture.
+## Closed-Loop Relationship with Prometheus
 
-The goal is not prediction of a specific future attack, but exploration of a plausible attack landscape.
+| Subsystem | Core Responsibilities |
+| :--- | :--- |
+| **Prometheus** *(Observation & Bounded Memory)* | • High-throughput telemetry ingestion<br>• Fuzzy-set tree classification into bounded forests<br>• Predictive relevance decay & capacity-triggered memory dumps<br>• Cold-signature retention and resurrection of dormant patterns |
+| **Genesis** *(Anticipation & Synthesis)* | • Constrained adversarial mutation & crossover<br>• Fuzzified multi-objective fitness evaluation<br>• Synthetic zero-day hypothesis generation<br>• Pre-emptive detection-boundary hardening |
 
-Why Fuzzification Exists
+---
 
-A common failure mode in anomaly detection is excessive confidence.
+## Current Prototype Status
 
-Binary classification systems often force observations into:
+Implemented in **Rust** (`tokio` / `axum`) with zero-`unsafe` memory safety and lock-free concurrency:
+* [x] Arena-allocated generic `DoublyLinkedList<T>` with $O(1)$ insertion, unlinking, and bidirectional iterators
+* [x] Adaptive fuzzy rule-based mutation and crossover engine
+* [x] Fuzzified multi-objective fitness evaluator with niche crowding control
+* [ ] Bounded forest cold-signature Bloom filter & large-scale telemetry benchmark suite *(in progress)*
 
-Interesting
-Not Interesting
+---
 
-
-Genesis instead assigns partial relevance.
-
-A weak signal may not represent a threat today, but it may become significant when combined with future observations.
-
-Fuzzification allows uncertain observations to survive long enough for later correlation and evolutionary analysis instead of being discarded prematurely. This aligns with the architecture's goal of retaining low-impact stepping-stone behaviors rather than treating them as noise.
-
-Data Structures
-Doubly Linked Watch Queue
-
-Genesis maintains a watch queue for anomaly tracking and precursor preservation.
-
-Responsibilities include:
-
-Retaining weak threat indicators
-Tracking precursor activity
-Managing candidate evolutionary inputs
-Supporting efficient insertion and removal operations
-
-The queue acts as a staging ground between live observations and evolutionary evaluation. The architecture describes preserving stepping-stone precursors within an indexed doubly linked watch queue.
-
-Relationship to Prometheus
-
-Genesis is part of a larger defensive architecture.
-
-Prometheus
-
-Responsible for:
-
-Telemetry ingestion
-Fuzzy classification
-Bounded forest maintenance
-Predictive relevance decay
-Cold-signature retention and resurrection
-Genesis
-
-Responsible for:
-
-Threat evolution
-Adversarial mutation
-Synthetic attack generation
-Detection-boundary hardening
-Future-threat hypothesis generation
-
-Together they form a closed-loop architecture in which Prometheus identifies and organizes behavioral structures, while Genesis attempts to discover ways those structures might evolve.
-
-Current Prototype
-
-Current prototype capabilities include:
-
-Rust implementation
-Evolutionary fitness engine
-Fuzzified evaluation model
-Arena-based structures
-Bounded-memory experimentation
-Adaptive mutation and crossover behavior
-
-Your correspondence states that the core Rust backend and fitness engine are already operational.
-
-Honestly?
-
-The most interesting line in the entire concept isn't the evolutionary algorithm.
-
-It's this:
-
-Weak signals should not automatically be treated as noise because adversaries begin as weak signals.
+*Note: Deeper mathematical formulations and memory-eviction mechanics are currently withheld pending provisional patent filing and ongoing academic collaboration.*
