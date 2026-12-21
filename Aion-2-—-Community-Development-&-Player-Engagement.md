@@ -1,23 +1,17 @@
-Objective
 
-Build and scale a lasting social and roleplay hub within Aion 2 to strengthen new-player onboarding, group cohesion, and multi-month retention.
+Goal
 
-Core Initiatives & Responsibilities
+Grow and sustain an active roleplay and social guild in Aion 2 by improving newcomer onboarding, group cohesion, and long-term player retention.
 
-• Outreach & Member Growth: Designed targeted recruitment campaigns to bring new and returning players into an organized guild environment.
-• Interest-Based Squad Grouping: Matched players into coordinated teams for roleplay arcs, dungeon runs, raids, and cooperative progression.
-• Systems & Progression Onboarding: Guided newcomers through core game mechanics, character optimization, and practical workarounds for system bottlenecks.
-• Player-Driven Events: Hosted recurring social activities and group initiatives to foster organic player-to-player bonds.
+Key Responsibilities
 
-Retention Takeaways
+• Member Acquisition: Built targeted outreach efforts to bring new and returning players into a structured community.
+• Squad Organization: Grouped players by shared playstyles across roleplay stories, dungeons, raids, and cooperative PvE.
+• Systems Guidance: Helped players master progression paths, character builds, and practical workarounds for system limits.
+• Social Events: Organized recurring player-led activities to strengthen peer bonds across the server.
 
-Sustained live-service engagement depends on more than initial acquisition—players stay when systems reinforce clear onboarding, accessible group content, shared goals, and strong social ties.
+Retention Insights
 
-Community Flywheel
+Acquisition alone does not keep players active; lasting retention relies on clear early guidance, accessible group content, shared goals, and strong social ties.
 
-![Community Building Loop](https://githubusercontent.com)
-
-Key Competencies Applied
-
-• Systems & Social Design: Community architecture, player onboarding loops, retention modeling, and social friction analysis.
-• Live Operations & Leadership: Group coordination, event planning, and player experience iteration.
+Engagement Flywheel
