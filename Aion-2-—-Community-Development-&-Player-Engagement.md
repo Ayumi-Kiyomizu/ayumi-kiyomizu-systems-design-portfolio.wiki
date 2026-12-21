@@ -15,7 +15,7 @@ Sustained live-service engagement depends on more than initial acquisition—pla
 
 Community Flywheel
 
-
+![Community Building Loop](https://githubusercontent.com)
 
 Key Competencies Applied
 
