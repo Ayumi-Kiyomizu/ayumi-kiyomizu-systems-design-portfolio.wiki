@@ -1,3 +1,3 @@
 Welcome to the ayumi-kiyomizu-systems-design-portfolio wiki!
 
-- **[[Aion 2 — Community Development & Player Engagement]]** — Live-service MMORPG retention modeling, new-player onboarding loops, and social systems architecture.
+- **[Aion 2 — Community & Engagement](Aion-2-%E2%80%94-Community-Development-&-Player-Engagement)** — MMORPG retention loops, onboarding structure, and guild architecture.
